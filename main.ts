@@ -9,10 +9,23 @@ function excuse(): string {
   return `${claim} — ${evidence} ${twist}.`;
 }
 
-const line = excuse();
-if (line.includes("\n") || line.includes("  ") || !line.endsWith(".") || line.length > 160) {
-  throw new Error(`bad line: ${line.length} chars`);
+function assertOneLine(text: string): void {
+  const checks: Array<[boolean, string]> = [
+    [text.length > 0 && text.length <= 160, "length"],
+    [!text.includes("\n"), "line break"],
+    [!text.includes("  "), "double space"],
+    [text === text.trim(), "outer whitespace"],
+    [text.endsWith("."), "final period"],
+    [(text.match(/\./g)?.length ?? 0) === 1, "single sentence"],
+  ];
+  const failed = checks.filter(([ok]) => !ok).map(([, name]) => name);
+  if (failed.length > 0) {
+    throw new Error(`bad line (${text.length} chars): ${failed.join(", ")}`);
+  }
 }
+
+const line = excuse();
+assertOneLine(line);
 const target = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 mkdirSync(dirname(target), { recursive: true });
 writeFileSync(target, line, "utf8");
