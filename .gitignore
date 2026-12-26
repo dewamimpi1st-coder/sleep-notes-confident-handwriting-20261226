@@ -1,0 +1,14 @@
+node_modules/
+output/
+*.log
+# local builder bookkeeping, not part of the entry
+candidates.txt
+competition.txt
+competition.json
+requirements.json
+board.json
+leaderboard.json
+bridge-*.txt
+bridge-*.err
+HANDOFF.md
+push-spec.json
