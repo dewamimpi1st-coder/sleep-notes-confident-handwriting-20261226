@@ -10,7 +10,9 @@ function excuse(): string {
 }
 
 const line = excuse();
-if (line.includes("\n") || line.length > 160) throw new Error(`bad line: ${line.length} chars`);
+if (line.includes("\n") || line.includes("  ") || !line.endsWith(".") || line.length > 160) {
+  throw new Error(`bad line: ${line.length} chars`);
+}
 const target = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 mkdirSync(dirname(target), { recursive: true });
 writeFileSync(target, line, "utf8");
